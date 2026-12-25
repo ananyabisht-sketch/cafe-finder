@@ -1,0 +1,31 @@
+:root{color-scheme:light dark;--card:#fff;--ink:#241a3d;--mut:#6d6585;--soft:#f1eef9;--acc:#5b35d5;--on:#fff;--pin:#ff6b4a}
+@media(prefers-color-scheme:dark){:root{--card:#1c172b;--ink:#f0edfa;--mut:#a69ec0;--soft:#2a2340;--acc:#a68cff;--on:#1c172b}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.45 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);background:var(--card)}
+#map{position:fixed;inset:0;z-index:0}
+aside{position:fixed;z-index:1;top:16px;left:16px;bottom:16px;width:380px;display:flex;flex-direction:column;background:var(--card);border-radius:24px;box-shadow:0 16px 48px #1a0f3d40;overflow:hidden}
+header{padding:20px 20px 12px;display:grid;gap:12px}
+h1{margin:0;font-weight:800;font-size:32px;line-height:1;letter-spacing:-.02em}
+input,select,button{font:inherit;color:inherit;border:0;border-radius:999px;background:var(--soft);padding:11px 16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0}
+.go,[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:6px 12px;font-size:13px}
+#status{margin:0;color:var(--mut);font-size:13px}
+ul{list-style:none;margin:0;padding:0 12px 12px;overflow:auto;flex:1}
+li{padding:14px;border-radius:16px;margin-bottom:6px;cursor:pointer}
+li:hover,li.on{background:var(--soft)}
+.top{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:17px}
+.top span{font-weight:500;font-size:13px;color:var(--acc);white-space:nowrap}
+small{display:block;color:var(--mut)}
+a{display:inline-block;margin:8px 6px 0 0;padding:6px 12px;border-radius:999px;background:var(--acc);color:var(--on);text-decoration:none;font-size:13px}
+a+a{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.pin{width:18px;height:18px;border-radius:50% 50% 50% 0;background:var(--pin);border:3px solid #fff;transform:rotate(-45deg);box-shadow:0 2px 6px #0005}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--ink)}
+.leaflet-popup-content a{color:var(--on)}
+.leaflet-popup-content a+a{color:var(--acc)}
+@media(max-width:700px){#map{bottom:55%}aside{top:45%;left:0;right:0;bottom:0;width:auto;border-radius:24px 24px 0 0;overflow:auto}ul{flex:none;overflow:visible}}
